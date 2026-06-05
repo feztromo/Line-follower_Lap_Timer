@@ -1,9 +1,7 @@
-#include <Arduino.h>
-#include <Wire.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_SH110X.h>
+#include "terminal.h"
 
-Adafruit_SH1106G display(128, 64, &Wire, -1);
+extern TwoWire Wire2;
+Adafruit_SH1106G display(128, 64, &Wire2, -1);
 
 void typeText(const char* text, int delayMs) {
     while (*text) {
